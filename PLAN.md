@@ -143,9 +143,9 @@ Estimates in minutes. "Build" is Claude writing, testing and deploying; "Review"
 | [x] | 4. Accounts, roles, seeded agents, login screen; **login works at the public link** | 4 | 4 |
 | [x] | 5. Open a dispute, my disputes, seeded customers and disputes | 4 | 3 |
 | [x] | 6. Agent queue with filter and search | 3 | 2 |
-| [ ] | 7. Status flow with history, and workflow tests | 4 | 4 |
-| [ ] | 8. Second approval, its tests and the concurrency check | 4 | 4 |
-| [ ] | 9. Dashboard | 2 | 2 |
+| [x] | 7. Status flow with history, and workflow tests | 4 | 4 |
+| [x] | 8. Second approval, its tests and the concurrency check | 4 | 4 |
+| [x] | 9. Dashboard | 2 | 2 |
 | [ ] | 10. Live check of every feature and permission, README | 3 | 5 |
 | [ ] | 11. Three-minute walkthrough | - | 5 |
 | | **Total** | **33** | **33** |

@@ -7,6 +7,9 @@ export async function api(method, path, body) {
   });
   const text = await response.text();
   const data = text ? JSON.parse(text) : null;
+  if (response.status === 401 && !path.startsWith('/api/auth/')) {
+    location.reload(); // the session ended, so show the login page
+  }
   if (!response.ok) {
     const fieldErrors = Object.values(data?.errors ?? {}).flat().join(' ');
     const error = new Error(fieldErrors || data?.detail || data?.title || 'Something went wrong. Try again.');

@@ -1,4 +1,5 @@
 using ChargeDisputeDesk.Accounts;
+using ChargeDisputeDesk.Dashboard;
 using ChargeDisputeDesk.Data;
 using ChargeDisputeDesk.Disputes;
 using ChargeDisputeDesk.Health;
@@ -61,5 +62,6 @@ app.UseAuthorization();
 app.MapHealthEndpoints();
 app.MapAuthEndpoints();
 app.MapDisputeEndpoints();
+app.MapDashboardEndpoints();
 
 app.Run();
