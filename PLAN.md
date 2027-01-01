@@ -139,7 +139,7 @@ Estimates in minutes. "Build" is Claude writing, testing and deploying; "Review"
 | [x] | 1. Solution, database context, first migration, `/health`, Dockerfile, `.gitignore` | 3 | 2 |
 | [x] | 2. Secret scan, commit, create the GitHub repository, push | 1 | 1 |
 | [x] | 3. Railway project, database, connection string; connect GitHub last; public `/health` returns 200 | 5 | 1 |
-| [ ] | 4. Accounts, roles, seeded agents, login screen; **login works at the public link** | 4 | 4 |
+| [x] | 4. Accounts, roles, seeded agents, login screen; **login works at the public link** | 4 | 4 |
 | [ ] | 5. Open a dispute, my disputes, seeded customers and disputes | 4 | 3 |
 | [ ] | 6. Agent queue with filter and search | 3 | 2 |
 | [ ] | 7. Status flow with history, and workflow tests | 4 | 4 |
