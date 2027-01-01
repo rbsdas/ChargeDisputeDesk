@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/ChargeDisputeDesk/ChargeDisputeDesk.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/ChargeDisputeDesk.Tests/ChargeDisputeDesk.Tests.csproj" />
+  </Folder>
+</Solution>
