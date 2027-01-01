@@ -54,6 +54,157 @@ namespace ChargeDisputeDesk.Data.Migrations
 
                     b.ToTable("Users");
                 });
+
+            modelBuilder.Entity("ChargeDisputeDesk.Disputes.Dispute", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("AmountIls")
+                        .HasPrecision(12, 2)
+                        .HasColumnType("numeric(12,2)");
+
+                    b.Property<DateOnly>("ChargeDate")
+                        .HasColumnType("date");
+
+                    b.Property<Guid>("CustomerId")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid?>("FirstApproverId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Merchant")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("Reason")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<string>("RejectionReason")
+                        .HasMaxLength(2000)
+                        .HasColumnType("character varying(2000)");
+
+                    b.Property<Guid?>("SecondApproverId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<DateTimeOffset>("SubmittedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<uint>("Version")
+                        .IsConcurrencyToken()
+                        .ValueGeneratedOnAddOrUpdate()
+                        .HasColumnType("xid")
+                        .HasColumnName("xmin");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CustomerId");
+
+                    b.HasIndex("FirstApproverId");
+
+                    b.HasIndex("SecondApproverId");
+
+                    b.HasIndex("Status");
+
+                    b.ToTable("Disputes", t =>
+                        {
+                            t.HasCheckConstraint("CK_Disputes_ApprovedHasApprovers", " \"Status\" <> 'Approved' OR (\"FirstApproverId\" IS NOT NULL AND (\"AmountIls\" <= 5000 OR \"SecondApproverId\" IS NOT NULL)) ");
+
+                            t.HasCheckConstraint("CK_Disputes_PositiveAmount", " \"AmountIls\" > 0 ");
+
+                            t.HasCheckConstraint("CK_Disputes_RejectedHasReason", " \"Status\" <> 'Rejected' OR \"RejectionReason\" IS NOT NULL ");
+
+                            t.HasCheckConstraint("CK_Disputes_TwoDifferentApprovers", " \"SecondApproverId\" IS NULL OR (\"FirstApproverId\" IS NOT NULL AND \"SecondApproverId\" <> \"FirstApproverId\") ");
+                        });
+                });
+
+            modelBuilder.Entity("ChargeDisputeDesk.Disputes.DisputeStatusChange", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
+
+                    b.Property<DateTimeOffset>("ChangedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("ChangedById")
+                        .HasColumnType("uuid");
+
+                    b.Property<Guid>("DisputeId")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("NewStatus")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.Property<string>("OldStatus")
+                        .IsRequired()
+                        .HasMaxLength(30)
+                        .HasColumnType("character varying(30)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ChangedById");
+
+                    b.HasIndex("DisputeId");
+
+                    b.ToTable("DisputeStatusChange");
+                });
+
+            modelBuilder.Entity("ChargeDisputeDesk.Disputes.Dispute", b =>
+                {
+                    b.HasOne("ChargeDisputeDesk.Accounts.User", "Customer")
+                        .WithMany()
+                        .HasForeignKey("CustomerId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChargeDisputeDesk.Accounts.User", null)
+                        .WithMany()
+                        .HasForeignKey("FirstApproverId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.HasOne("ChargeDisputeDesk.Accounts.User", null)
+                        .WithMany()
+                        .HasForeignKey("SecondApproverId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
+                    b.Navigation("Customer");
+                });
+
+            modelBuilder.Entity("ChargeDisputeDesk.Disputes.DisputeStatusChange", b =>
+                {
+                    b.HasOne("ChargeDisputeDesk.Accounts.User", "ChangedBy")
+                        .WithMany()
+                        .HasForeignKey("ChangedById")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("ChargeDisputeDesk.Disputes.Dispute", null)
+                        .WithMany("StatusChanges")
+                        .HasForeignKey("DisputeId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("ChangedBy");
+                });
+
+            modelBuilder.Entity("ChargeDisputeDesk.Disputes.Dispute", b =>
+                {
+                    b.Navigation("StatusChanges");
+                });
 #pragma warning restore 612, 618
         }
     }

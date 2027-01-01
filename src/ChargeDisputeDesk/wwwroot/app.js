@@ -1,4 +1,5 @@
 import { api, el, field, form } from '/ui.js';
+import { agentView, customerView } from '/disputes.js';
 
 const main = document.getElementById('main');
 const userBar = document.getElementById('user-bar');
@@ -25,9 +26,8 @@ function showSignedOut() {
 function showSignedIn(user) {
   userBar.hidden = false;
   document.getElementById('user-name').textContent = `${user.fullName} (${user.role})`;
-  main.replaceChildren(el('section', { className: 'card' },
-    el('h1', {}, user.role === 'Agent' ? 'Agent desk' : 'My disputes'),
-    el('p', {}, 'You are signed in.')));
+  const view = user.role === 'Agent' ? agentView : customerView;
+  return view(main);
 }
 
 document.getElementById('logout').addEventListener('click', async () => {
@@ -38,8 +38,9 @@ document.getElementById('logout').addEventListener('click', async () => {
   }
 });
 
-try {
-  showSignedIn(await api('GET', '/api/auth/me'));
-} catch {
+const user = await api('GET', '/api/auth/me').catch(() => null);
+if (user) {
+  await showSignedIn(user);
+} else {
   showSignedOut();
 }

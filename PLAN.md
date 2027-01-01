@@ -20,6 +20,7 @@ Decisions made where the brief is silent:
 | A8 | Overdue means more than 7 × 24 hours since submission, in UTC. Exactly 7 days is not overdue. | "More than 7 days." |
 | A9 | Submitting a dispute is not a status change. `SubmittedAt` records it, and history starts at the first change. | There is no old status to record. |
 | A10 | No email verification or password reset. | Out of scope; listed in the README as missing. |
+| A11 | One dispute is at most ILS 1,000,000. | Catches typing mistakes. |
 
 Open questions (the default applies unless changed):
 
@@ -140,8 +141,8 @@ Estimates in minutes. "Build" is Claude writing, testing and deploying; "Review"
 | [x] | 2. Secret scan, commit, create the GitHub repository, push | 1 | 1 |
 | [x] | 3. Railway project, database, connection string; connect GitHub last; public `/health` returns 200 | 5 | 1 |
 | [x] | 4. Accounts, roles, seeded agents, login screen; **login works at the public link** | 4 | 4 |
-| [ ] | 5. Open a dispute, my disputes, seeded customers and disputes | 4 | 3 |
-| [ ] | 6. Agent queue with filter and search | 3 | 2 |
+| [x] | 5. Open a dispute, my disputes, seeded customers and disputes | 4 | 3 |
+| [x] | 6. Agent queue with filter and search | 3 | 2 |
 | [ ] | 7. Status flow with history, and workflow tests | 4 | 4 |
 | [ ] | 8. Second approval, its tests and the concurrency check | 4 | 4 |
 | [ ] | 9. Dashboard | 2 | 2 |

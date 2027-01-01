@@ -1,5 +1,6 @@
 using ChargeDisputeDesk.Accounts;
 using ChargeDisputeDesk.Data;
+using ChargeDisputeDesk.Disputes;
 using ChargeDisputeDesk.Health;
 using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.EntityFrameworkCore;
@@ -23,6 +24,7 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(connect
 builder.Services.AddProblemDetails();
 builder.Services.AddCookieAuth();
 builder.Services.AddScoped<Seeder>();
+builder.Services.AddSingleton(TimeProvider.System);
 
 // A malformed request body is a 400 in every environment.
 builder.Services.Configure<RouteHandlerOptions>(options => options.ThrowOnBadRequest = false);
@@ -58,5 +60,6 @@ app.UseAuthorization();
 
 app.MapHealthEndpoints();
 app.MapAuthEndpoints();
+app.MapDisputeEndpoints();
 
 app.Run();
