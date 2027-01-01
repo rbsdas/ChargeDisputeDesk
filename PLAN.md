@@ -136,9 +136,9 @@ Estimates in minutes. "Build" is Claude writing, testing and deploying; "Review"
 
 | Done | Step | Build | Review |
 |---|---|---|---|
-| [ ] | 1. Solution, database context, first migration, `/health`, Dockerfile, `.gitignore` | 3 | 2 |
-| [ ] | 2. Secret scan, commit, create the GitHub repository, push | 1 | 1 |
-| [ ] | 3. Railway project, database, connection string; connect GitHub last; public `/health` returns 200 | 5 | 1 |
+| [x] | 1. Solution, database context, first migration, `/health`, Dockerfile, `.gitignore` | 3 | 2 |
+| [x] | 2. Secret scan, commit, create the GitHub repository, push | 1 | 1 |
+| [x] | 3. Railway project, database, connection string; connect GitHub last; public `/health` returns 200 | 5 | 1 |
 | [ ] | 4. Accounts, roles, seeded agents, login screen; **login works at the public link** | 4 | 4 |
 | [ ] | 5. Open a dispute, my disputes, seeded customers and disputes | 4 | 3 |
 | [ ] | 6. Agent queue with filter and search | 3 | 2 |
@@ -151,7 +151,7 @@ Estimates in minutes. "Build" is Claude writing, testing and deploying; "Review"
 
 That is about 66 minutes, leaving the rest of the 90 for planning already spent and for problems. Deploy after every step from 3 on. No new features after minute 75, and no commits or deployments after minute 90.
 
-Connection details, `PORT` handling and HTTPS proxy behaviour on Railway will be checked against its documentation in step 3. Migrations run when the application starts, which is safe with a single instance.
+Step 3 note: GitHub could not be attached to the Railway service at first, so deployments use `railway up` from the committed code until it is. The connection string and `PORT` were verified by the live deployment; HTTPS proxy behaviour will be verified with the sign-in cookie in step 4. Migrations run when the application starts, which is safe with a single instance.
 
 ## What to cut first if time runs short
 
